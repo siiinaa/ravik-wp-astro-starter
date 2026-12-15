@@ -1,0 +1,10 @@
+---
+import Layout from '../Layout.astro';
+import {posts} from '../lib/source.mjs';
+export const prerender=false;
+const rows=await posts().catch(()=>null);
+if(!rows){Astro.response.status=503;Astro.response.headers.set('Retry-After','30');}
+---
+<Layout title="تازه‌ها" description="خلاصهٔ آخرین نوشته‌های منتشرشده" path="/news/">
+{rows===null?<p>دریافت نوشته‌ها فعلاً ممکن نیست.</p>:rows.length===0?<p>هنوز نوشته‌ای منتشر نشده است.</p>:rows.map(p=><article data-id={p.id}><h2>{p.title}</h2><p>{p.text}</p></article>)}
+</Layout>

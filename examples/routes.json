@@ -1,0 +1,53 @@
+{
+  "exampleOnly": true,
+  "defaultOwner": "wordpress",
+  "routes": [
+    {
+      "path": "/",
+      "owner": "astro",
+      "render": "static",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "freshness": "rebuild on approved editorial change",
+      "outage": "last approved build",
+      "rollback": "previous image"
+    },
+    {
+      "path": "/news/",
+      "owner": "astro",
+      "render": "request",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "freshness": "fetch at request time; upstream caches may apply",
+      "outage": "503; Retry-After 30",
+      "rollback": "previous image"
+    },
+    {
+      "path": "/wp-json/**",
+      "owner": "wordpress",
+      "render": "native",
+      "methods": [
+        "GET"
+      ],
+      "freshness": "source",
+      "outage": "stop dependent preview checks",
+      "rollback": "leave original upstream unchanged"
+    },
+    {
+      "path": "/checkout/**",
+      "owner": "woocommerce",
+      "render": "native",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "freshness": "transactional",
+      "outage": "stop rollout",
+      "rollback": "keep native checkout and reconcile pending payments"
+    }
+  ]
+}

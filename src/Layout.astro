@@ -1,0 +1,36 @@
+---
+import '@fontsource-variable/vazirmatn';
+const {title,description,path,bare}=Astro.props;
+---
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content="noindex,nofollow"/><link rel="canonical" href={new URL(path,Astro.site).href}/><link rel="icon" href="/brand.svg" type="image/svg+xml"/></head>
+<body><header><a class="brand" href="/"><img alt="راویک" src="/brand.svg" width="42" height="42"/><span>راویک</span></a><nav aria-label="پیمایش اصلی"><a href="/">خانه</a><a href="/news/">تازه‌ها</a></nav><a class="cta" href="https://ravik.ir/">وب‌سایت راویک</a></header><main>{bare!==true && <h1>{title}</h1>}<slot/></main><footer><p>الگوی ترکیبی راویک برای وردپرس و آسترو</p><p><a href="https://ravik.ir/">ravik.ir</a></p></footer></body></html>
+<style is:global>
+:root{--ink:#143c38;--paper:#f7f7ee;--accent:#126557;--lime:#c9ed98;--line:#ced6c7;--muted:#47655a}
+*{box-sizing:border-box}
+body{font:1.12rem/1.95 'Vazirmatn Variable',sans-serif;color:var(--ink);background:var(--paper);margin:0}
+header{display:flex;align-items:center;gap:1.25rem;border-bottom:1px solid var(--line);padding:1rem clamp(1rem,5vw,4rem);max-width:76rem;margin:auto}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand img{border-radius:12px}
+nav{display:flex;gap:1rem;margin-inline-start:auto}
+nav a,.cta{color:var(--accent);text-underline-offset:.35em}
+.cta{border:1px solid var(--accent);border-radius:999px;padding:.25rem .9rem;text-decoration:none;font-weight:700}
+main{max-width:76rem;margin:auto;padding:clamp(2rem,7vw,6rem) clamp(1rem,5vw,4rem)}
+footer{max-width:76rem;margin:auto;border-top:1px solid var(--line);padding:1.5rem clamp(1rem,5vw,4rem);display:flex;justify-content:space-between;gap:1rem;color:var(--muted)}
+footer a{color:var(--accent)}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.35;margin:0 0 1rem}
+h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.5;margin:.4rem 0}
+p{margin:.5rem 0}
+article{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+small{color:var(--muted)}
+.hero{max-width:48rem}
+.lead{font-size:clamp(1.15rem,2vw,1.45rem);color:#27554d}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.button{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:.65rem 1.4rem;text-decoration:none;font-weight:700}
+.button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:3rem}
+.card{background:#fffdf4;border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem}
+.card h2{font-size:1.25rem}
+.card p{color:var(--muted)}
+.kicker{display:inline-block;background:var(--lime);border-radius:999px;padding:.1rem .8rem;font-weight:800;margin-bottom:1rem}
+@media (max-width:760px){header{flex-wrap:wrap}nav{order:3;width:100%;margin-inline-start:0}.grid{grid-template-columns:1fr}footer{flex-direction:column}}
+</style>

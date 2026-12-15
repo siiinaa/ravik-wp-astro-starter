@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          CANONICAL_ORIGIN: https://ravik.ir
+          CMS_MODE: fixture
+      - name: Test
+        run: npm test
+        env:
+          CANONICAL_ORIGIN: https://ravik.ir
+          CMS_MODE: fixture
+      - name: Package preview bundle
+        run: npm run bundle
+      - name: Build showcase demo
+        run: npm run showcase
