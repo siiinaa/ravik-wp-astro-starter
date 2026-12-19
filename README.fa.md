@@ -76,6 +76,8 @@ node scripts/catalog.mjs examples/catalog.json examples/candidate.json
 
 توضیح مهاجرت در فایل [مهاجرت](docs/migration.fa.md) آمده است.
 
+راهنمای استفاده از این الگو برای پروژه‌های بعدی و چک‌لیست تحویل در [مهارت پروژه](skills/software-development/wp-astro-hybrid-kit/SKILL.md) آمده است.
+
 ## آنچه عمداً در این مخزن نیست
 
 این مخزن یک الگوی شروع است، نه یک فروشگاه کامل.

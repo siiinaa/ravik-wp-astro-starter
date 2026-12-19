@@ -83,6 +83,7 @@ See `.env.example`. The short version:
 
 - [Architecture](docs/architecture.md) — how each route family is rendered, and why.
 - [Migration](docs/migration.md) — preflight, parity checks, gradual route transfer and rollback.
+- [Hybrid project skill](skills/software-development/wp-astro-hybrid-kit/SKILL.md) — when to use this starter, deployment, delivery and performance rules.
 - Persian versions: [معماری](docs/architecture.fa.md) · [مهاجرت](docs/migration.fa.md)
 
 ## What is deliberately not included
