@@ -29,6 +29,8 @@ Run these against the candidate preview before any traffic moves:
 5. **Revision.** Verify the running preview reports the revision you built. `scripts/verify.mjs` does this together with the canonical, header, asset, 404 and anonymous-denial checks. A wrong revision must fail the check; test that it does.
 6. **Catalog.** If the site sells anything, run the offline catalog comparison (`scripts/catalog.mjs`) between the source snapshot and the candidate snapshot. Currency, minor units, price text and stock must match exactly. Slugs are decoded and NFC-normalised, so an encoding difference is not a mismatch, but a price or stock difference is.
 7. **Assets.** Every image, font and media path the built pages reference must resolve somewhere real. A green URL audit says nothing about assets; probe them separately.
+8. **SEO surface.** Every indexable page has one canonical, a real social image or a deliberate fallback (never a missing plugin SVG), and appears in the generated sitemap. Empty or low-product archives may be `noindex` through a live-count filter instead of stored meta, so the state reverses without a manual edit. Trust seals load the issuing service's live code; a local copy is display-only.
+9. **Delivery and images.** Compress text at the gateway and verify `Content-Encoding` and `Vary`; record cache headers for a sample. Align `sizes` with rendered widths, serve `WebP` variants for the hero and large banners where useful, and compare image bytes in a real mobile and desktop browser. Keep bytes and load time as separate claims.
 
 ## 4. Move traffic by route group
 

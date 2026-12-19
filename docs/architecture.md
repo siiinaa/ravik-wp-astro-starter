@@ -38,6 +38,14 @@ If the read fails, the page answers `503` with `Retry-After: 30`. That is a deli
 
 A real project keeps the same reservation and records it in its own copy of the route example before any traffic moves.
 
+## Delivery gateway, edge cache and images
+
+A production hybrid can put one reverse proxy or Node gateway in front of Astro and WordPress. It routes by explicit path family, forwards only the headers and cookies that each path needs, rewrites the `Set-Cookie` domain and `Location`, and serves `/__media/` only from a strict media allowlist; it is never an open proxy. Redirect `www` to the canonical apex with `301` before routing.
+
+Compress text responses at the gateway with `br`, falling back to `gzip`, and send `Vary: Accept-Encoding`; request the upstream with `Accept-Encoding: identity` so text is not compressed twice. Do not compress images. After changing gateway or edge settings, check the actual bytes, content type and cache headers. An edge optimization toggle that depends on cache has no effect while a response is not cacheable (for example, `NFC` with `cache-control: max-age=0`); measure a sample and revert a no-op setting.
+
+For images, align `srcset` and `sizes` with the rendered element width, generate `WebP` variants for the hero and large banners, and keep text overlays as HTML. Measure transfer size in a real browser at mobile and desktop sizes before and after. Bytes are not a load-time measurement; a load-time claim needs a timing tool such as Lighthouse or WebPageTest.
+
 ## Offline catalog comparison
 
 `scripts/catalog.mjs` compares two catalog snapshots offline. It reports missing, extra and changed products, and for changed products it names the exact fields that differ: currency code, minor units, price text and stock flag.
