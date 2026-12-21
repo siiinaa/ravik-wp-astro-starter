@@ -1,7 +1,7 @@
 ---
 name: wp-astro-hybrid-kit
 description: Use when building a WordPress and Astro hybrid starter.
-version: 1.1.0
+version: 1.2.0
 author: Sina Seyed Hoseini + Orion
 license: Private
 platforms: [linux]

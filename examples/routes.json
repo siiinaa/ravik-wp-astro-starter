@@ -48,6 +48,18 @@
       "freshness": "transactional",
       "outage": "stop rollout",
       "rollback": "keep native checkout and reconcile pending payments"
+    },
+    {
+      "path": "/wc-api/**",
+      "owner": "woocommerce",
+      "render": "native",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "freshness": "transactional",
+      "outage": "stop rollout; keep native origin reachable",
+      "rollback": "leave original callback route unchanged; reconcile pending payments"
     }
   ]
 }
